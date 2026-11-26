@@ -331,10 +331,13 @@ div.tocify {
     <div id="navbar" class="navbar-collapse collapse">
       <ul class="nav navbar-nav">
         <li>
+  <a href="index.html">index</a>
+</li>
+<li>
   <a href="1.0_faa.html">Read and analyze Boudreau et al.</a>
 </li>
 <li>
-  <a href="1.0_faa.html">Read and analyze Santo et al.</a>
+  <a href="1.0_faa_2026.html">Read and analyze Santo et al.</a>
 </li>
       </ul>
       <ul class="nav navbar-nav navbar-right">
@@ -366,8 +369,6 @@ review</h1>
 <div id="set-up" class="section level1" number="1">
 <h1><span class="header-section-number">1</span> SET-UP</h1>
 <pre class="r"><code>source(&#39;../../0.0_settings.R&#39;)
-## Warning: le package &#39;PerformanceAnalytics&#39; a été compilé avec la version R 4.6.2
-## Warning: le package &#39;effects&#39; a été compilé avec la version R 4.6.2
 
 this.year &lt;- 2026</code></pre>
 </div>
@@ -486,7 +487,7 @@ m=gam_fec
 plot(gam_fec)</code></pre>
 <p><img src="1.0_faa_2026_files/figure-html/gam_fec-1.png" alt="" width="864" style="display: block; margin: auto;" /><img src="1.0_faa_2026_files/figure-html/gam_fec-2.png" alt="" width="864" style="display: block; margin: auto;" /></p>
 <pre class="r"><code>gam.check(gam_fec)</code></pre>
-<p><img src="1.0_faa_2026_files/figure-html/gam_fec-3.png" alt="" width="864" style="display: block; margin: auto;" /></p>
+<p><img src="1.0_faa_2026_files/figure-html/gam_fec-3.png" alt="" width="864" style="display: block; margin: auto;" /><img src="1.0_faa_2026_files/figure-html/gam_fec-4.png" alt="" width="864" style="display: block; margin: auto;" /><img src="1.0_faa_2026_files/figure-html/gam_fec-5.png" alt="" width="864" style="display: block; margin: auto;" /><img src="1.0_faa_2026_files/figure-html/gam_fec-6.png" alt="" width="864" style="display: block; margin: auto;" /></p>
 <pre><code>## 
 ## Method: REML   Optimizer: outer newton
 ## full convergence after 5 iterations.
@@ -498,9 +499,9 @@ plot(gam_fec)</code></pre>
 ## Basis dimension (k) checking results. Low p-value (k-index&lt;1) may
 ## indicate that k is too low, especially if edf is close to k&#39;.
 ## 
-##               k&#39;  edf k-index p-value    
-## s(log(gsi)) 9.00 2.74    0.91    0.04 *  
-## s(log(age)) 8.00 2.56    0.86  &lt;2e-16 ***
+##               k&#39;  edf k-index p-value   
+## s(log(gsi)) 9.00 2.74    0.91   0.065 . 
+## s(log(age)) 8.00 2.56    0.86   0.005 **
 ## ---
 ## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1
 
@@ -509,7 +510,22 @@ save(gam_fec, file=paste0(&quot;../../Rdata/Santo_fecundityGAM.Rdata&quot;))
 </div>
 <div id="predictions" class="section level3" number="2.2.2">
 <h3><span class="header-section-number">2.2.2</span> predictions</h3>
-<pre class="r"><code>load(&quot;../../Rdata/Santo_fecundityGAM.Rdata&quot;)
+<pre class="r"><code>comb10$predicted &lt;- exp(predict(gam_fec, comb10, response=T))
+comb10$residuals &lt;-  residuals(gam_fec)
+head(comb10)
+## # A tibble: 6 × 9
+##   weight   age wgonad   gsi fecundity length period   predicted residuals
+##    &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;  &lt;dbl&gt; &lt;chr&gt;    &lt;dbl[1d]&gt;     &lt;dbl&gt;
+## 1   618.     3   85.4 13.8     507200    365 Data1986   480474.    0.0541
+## 2   466.     3   56.5 12.1     375750    340 Data1986   435402.   -0.147 
+## 3   707.     8   84.5 11.9     457333    393 Data1986   689719.   -0.411 
+## 4   924.     8  162.  17.5     841333    397 Data1986   891673.   -0.0581
+## 5   901.    10   82.2  9.13    393333    415 Data1986   567800.   -0.367 
+## 6   731.     4   89.0 12.2     592000    380 Data1986   537421.    0.0967
+#check residuals signs
+
+
+load(&quot;../../Rdata/Santo_fecundityGAM.Rdata&quot;)
 m=gam_fec
 df2=bio.faa
 
@@ -567,207 +583,186 @@ faa.fit &lt;- armatrix.fit(year=T555$year,age=T555$age,x=T555$fec,cv=T555$cv,shr
 ## Warning in armatrix.fit(year = T555$year, age = T555$age, x = T555$fec, : cvs equal to 0/NA replaced by value of historic 95% quantile
 ## Optimizing tape... Done
 ## Matching hessian patterns... Done
-## outer mgc:  155.0767 
-## outer mgc:  155.0767 
-##   0:     608.38750:  12.6267  13.0518  13.2950  13.4238  13.4932  13.5199  13.5398  13.5349  13.5876  1.60944  1.60944  1.60944  0.00000  0.00000  0.00000  0.00000
-## outer mgc:  54.65566 
-## outer mgc:  306.9997 
-## outer mgc:  447.2386 
-## outer mgc:  79.59666 
-## outer mgc:  27.26484 
-## outer mgc:  40.0743 
-## outer mgc:  26.38395 
-## outer mgc:  23.86553 
-## outer mgc:  27.36639 
-## outer mgc:  21.00756 
-##  10:    -132.65599:  12.6651  13.0239  13.2898  13.3809  13.4780  13.5033  13.5659  13.5933  13.6557 -2.05689 -2.49385 -3.15932 0.685501 0.825157 0.870738 0.506141
-## outer mgc:  25.51236 
-## outer mgc:  18.67675 
-## outer mgc:  22.97133 
-## outer mgc:  17.17892 
-## outer mgc:  33.71819 
-## outer mgc:  36.7251 
-## outer mgc:  34.25349 
-## outer mgc:  27.17758 
-## outer mgc:  11.51776 
-## outer mgc:  17.96456 
-##  20:    -145.75686:  12.6563  13.0614  13.2775  13.4131  13.4899  13.5167  13.5766  13.5920  13.6649 -2.62828 -3.04662 -3.36461 0.819738 0.948075 0.918401 0.521891
-## outer mgc:  15.10672 
-## outer mgc:  12.05834 
-## outer mgc:  5.719205 
-## outer mgc:  8.936108 
-## outer mgc:  8.55325 
-## outer mgc:  12.80001 
-## outer mgc:  12.52658 
-## outer mgc:  14.89574 
-## outer mgc:  10.57732 
-## outer mgc:  11.97724 
-##  30:    -148.58206:  12.6488  13.0544  13.2946  13.4280  13.5017  13.5161  13.5847  13.5955  13.6541 -2.85945 -3.27233 -3.48182 0.957243  1.03117 0.942474 0.536874
-## outer mgc:  13.70708 
-## outer mgc:  16.18733 
-## outer mgc:  12.38757 
-## outer mgc:  7.409239 
-## outer mgc:  9.072641 
-## outer mgc:  13.26799 
-## outer mgc:  6.974348 
-## outer mgc:  2.897943 
-## outer mgc:  4.296889 
-## outer mgc:  2.602797 
-##  40:    -149.99422:  12.6540  13.0510  13.2971  13.4204  13.4995  13.5281  13.5807  13.5803  13.6592 -2.96562 -3.42859 -3.56758  1.16571  1.12850 0.964430 0.556409
-## outer mgc:  2.991958 
-## outer mgc:  2.443018 
-## outer mgc:  2.825746 
-## outer mgc:  2.382526 
-## outer mgc:  2.803762 
-## outer mgc:  2.308861 
-## outer mgc:  2.777894 
-## outer mgc:  2.181135 
-## outer mgc:  2.663592 
-## outer mgc:  2.363016 
-##  50:    -150.33783:  12.6495  13.0512  13.2975  13.4185  13.4990  13.5280  13.5800  13.5789  13.6584 -2.99146 -3.46628 -3.60945  1.24002  1.15746 0.972856 0.564401
-## outer mgc:  2.921688 
-## outer mgc:  2.496576 
-## outer mgc:  3.128123 
-## outer mgc:  2.404946 
-## outer mgc:  3.116437 
-## outer mgc:  2.198543 
-## outer mgc:  3.020526 
-## outer mgc:  1.996826 
-## outer mgc:  2.930904 
-## outer mgc:  1.937318 
-##  60:    -150.64838:  12.6487  13.0524  13.2970  13.4171  13.4992  13.5282  13.5800  13.5786  13.6586 -3.00517 -3.50231 -3.64902  1.32496  1.18772 0.980976 0.572459
-## outer mgc:  2.867953 
-## outer mgc:  1.906315 
-## outer mgc:  2.827825 
-## outer mgc:  1.875904 
-## outer mgc:  2.803793 
-## outer mgc:  1.846001 
-## outer mgc:  2.79054 
-## outer mgc:  1.816513 
-## outer mgc:  2.905277 
-## outer mgc:  1.787335 
-##  70:    -150.93655:  12.6479  13.0525  13.2964  13.4172  13.4991  13.5283  13.5800  13.5784  13.6588 -3.01207 -3.53654 -3.68879  1.41354  1.21640 0.988738 0.580164
-## outer mgc:  3.061075 
-## outer mgc:  1.758342 
-## outer mgc:  3.244132 
-## outer mgc:  1.729388 
-## outer mgc:  3.464411 
-## outer mgc:  1.700288 
-## outer mgc:  3.735192 
-## outer mgc:  1.670796 
-## outer mgc:  4.07431 
-## outer mgc:  1.651123 
-##  80:    -151.20703:  12.6469  13.0525  13.2958  13.4175  13.4990  13.5284  13.5799  13.5782  13.6591 -3.01693 -3.56960 -3.73132  1.50075  1.24279 0.996442 0.587612
-## outer mgc:  4.501723 
-## outer mgc:  1.64118 
-## outer mgc:  4.534111 
-## outer mgc:  1.630846 
-## outer mgc:  4.269324 
-## outer mgc:  1.620253 
-## outer mgc:  3.8531 
-## outer mgc:  1.609858 
-## outer mgc:  4.758066 
-## outer mgc:  1.599954 
-##  90:    -151.45847:  12.6457  13.0521  13.2945  13.4189  13.4986  13.5282  13.5796  13.5778  13.6591 -3.02578 -3.60159 -3.78098  1.57976  1.26682  1.00483 0.595379
-## outer mgc:  5.178238 
-## outer mgc:  1.588881 
-## outer mgc:  4.250083 
-## outer mgc:  1.576848 
-## outer mgc:  4.193444 
-## outer mgc:  1.564362 
-## outer mgc:  3.485674 
-## outer mgc:  1.551533 
-## outer mgc:  3.456632 
-## outer mgc:  1.538005 
-## 100:    -151.69957:  12.6452  13.0514  13.2959  13.4181  13.4985  13.5283  13.5795  13.5775  13.6592 -3.03458 -3.63436 -3.83623  1.65839  1.29102  1.01398 0.603699
-## outer mgc:  3.663105 
-## outer mgc:  1.523873 
-## outer mgc:  3.037847 
-## outer mgc:  12.24321 
-## outer mgc:  6.723144 
-## outer mgc:  8.449999 
-## outer mgc:  1.91652 
-## outer mgc:  2.490164 
-## outer mgc:  1.558706 
-## outer mgc:  8.393778 
-## 110:    -153.02049:  12.6153  13.0476  13.2912  13.4174  13.4964  13.5152  13.5773  13.5793  13.6644 -2.92153 -3.92824 -4.14550  2.42244  1.49977  1.06607 0.653874
-## outer mgc:  7.99027 
-## outer mgc:  5.466069 
-## outer mgc:  5.157212 
-## outer mgc:  6.199166 
-## outer mgc:  6.419799 
-## outer mgc:  6.034597 
-## outer mgc:  4.938477 
-## outer mgc:  1.986897 
-## outer mgc:  2.189136 
-## outer mgc:  4.436692 
-## 120:    -153.67328:  12.6379  13.0422  13.2904  13.4119  13.4958  13.5268  13.5753  13.5788  13.6596 -2.70640 -4.47420 -4.55860  3.30844  1.77615  1.11777 0.696930
-## outer mgc:  2.019376 
-## outer mgc:  2.276382 
-## outer mgc:  6.142607 
-## outer mgc:  4.915343 
-## outer mgc:  1.402553 
-## outer mgc:  2.528875 
-## outer mgc:  0.317559 
-## outer mgc:  0.3362837 
-## outer mgc:  0.3784069 
-## outer mgc:  0.2057314 
-## 130:    -153.87589:  12.6421  13.0482  13.2912  13.4159  13.4957  13.5272  13.5783  13.5757  13.6615 -2.71968 -6.88237 -6.37442  3.18756  3.06642  1.37331 0.913809
-## outer mgc:  0.1903222 
-## outer mgc:  0.2470918 
-## outer mgc:  0.1359764 
-## outer mgc:  0.07095695 
-## outer mgc:  0.04930776 
-## outer mgc:  0.02913188 
-## outer mgc:  0.007943354 
-## outer mgc:  0.003063302 
-## outer mgc:  0.003757661 
-## outer mgc:  0.001046663 
-## 140:    -153.87959:  12.6431  13.0484  13.2914  13.4162  13.4958  13.5278  13.5785  13.5761  13.6616 -2.72054 -10.9462 -9.50813  3.19667  5.22572  1.81740  1.29874
-## outer mgc:  0.0003851453 
-## outer mgc:  0.0005326369 
-## outer mgc:  0.0001779847 
-## outer mgc:  4.064211e-05 
-## outer mgc:  7.748698e-05 
-## outer mgc:  3.147433e-05 
-## outer mgc:  3.158778e-06 
-## outer mgc:  1.139533e-05 
-## outer mgc:  1.139533e-05 
-## outer mgc:  0.08782468 
-## outer mgc:  0.08783011 
-## outer mgc:  1.080456 
-## outer mgc:  1.080443 
-## outer mgc:  1.179257 
-## outer mgc:  1.179262 
-## outer mgc:  1.16451 
-## outer mgc:  1.164487 
-## outer mgc:  0.8641363 
-## outer mgc:  0.864144 
-## outer mgc:  0.6934449 
-## outer mgc:  0.6934663 
-## outer mgc:  0.6112281 
-## outer mgc:  0.6112396 
-## outer mgc:  0.4308784 
-## outer mgc:  0.4308812 
-## outer mgc:  0.530663 
-## outer mgc:  0.5306671 
-## outer mgc:  0.009426413 
-## outer mgc:  0.009428022 
-## outer mgc:  1.139533e-05 
-## outer mgc:  1.139533e-05 
-## outer mgc:  1.139538e-05 
-## outer mgc:  1.139528e-05 
-## outer mgc:  0.002561384 
-## outer mgc:  0.002560069 
-## outer mgc:  1.139533e-05 
-## outer mgc:  1.139533e-05 
-## outer mgc:  1.139534e-05 
-## outer mgc:  1.139532e-05 
-## outer mgc:  1.139531e-05 
-## outer mgc:  1.139534e-05 
+## outer mgc:  155.0728 
+## outer mgc:  155.0728 
+##   0:     608.38973:  12.6318  13.0543  13.2958  13.4240  13.4954  13.5227  13.5424  13.5355  13.5864  1.60944  1.60944  1.60944  0.00000  0.00000  0.00000  0.00000
+## outer mgc:  54.64718 
+## outer mgc:  305.7375 
+## outer mgc:  440.1139 
+## outer mgc:  81.00268 
+## outer mgc:  26.98491 
+## outer mgc:  39.82018 
+## outer mgc:  26.74644 
+## outer mgc:  23.2533 
+## outer mgc:  27.45359 
+## outer mgc:  20.60089 
+##  10:    -131.83264:  12.6699  13.0265  13.2905  13.3811  13.4804  13.5065  13.5688  13.5944  13.6551 -2.06023 -2.49687 -3.15411 0.686236 0.825873 0.869336 0.505568
+## outer mgc:  25.38282 
+## outer mgc:  18.39176 
+## outer mgc:  22.79832 
+## outer mgc:  17.16044 
+## outer mgc:  33.11277 
+## outer mgc:  37.17771 
+## outer mgc:  35.08098 
+## outer mgc:  29.36072 
+## outer mgc:  41.99767 
+## outer mgc:  9.472842 
+##  20:    -145.11287:  12.6595  13.0544  13.3011  13.4100  13.4972  13.5293  13.5863  13.5789  13.6561 -2.64275 -3.05997 -3.36136 0.826763 0.952448 0.917196 0.521992
+## outer mgc:  6.665331 
+## outer mgc:  6.82852 
+## outer mgc:  7.256487 
+## outer mgc:  6.128729 
+## outer mgc:  7.058798 
+## outer mgc:  5.802685 
+## outer mgc:  6.851992 
+## outer mgc:  5.477786 
+## outer mgc:  6.610414 
+## outer mgc:  5.227798 
+##  30:    -146.38089:  12.6525  13.0514  13.2977  13.4119  13.4996  13.5283  13.5834  13.5844  13.6587 -2.74649 -3.13307 -3.41818 0.866471 0.977481 0.926169 0.527846
+## outer mgc:  6.36009 
+## outer mgc:  4.995179 
+## outer mgc:  6.070712 
+## outer mgc:  4.735658 
+## outer mgc:  5.733523 
+## outer mgc:  4.428873 
+## outer mgc:  5.374588 
+## outer mgc:  4.143235 
+## outer mgc:  5.17748 
+## outer mgc:  4.345617 
+##  40:    -147.45078:  12.6534  13.0534  13.2983  13.4143  13.5007  13.5296  13.5819  13.5823  13.6574 -2.84222 -3.22768 -3.47702 0.936173  1.01944 0.937424 0.536235
+## outer mgc:  5.252247 
+## outer mgc:  3.517307 
+## outer mgc:  7.018719 
+## outer mgc:  6.98268 
+## outer mgc:  3.204216 
+## outer mgc:  5.325984 
+## outer mgc:  5.293206 
+## outer mgc:  4.297557 
+## outer mgc:  4.729691 
+## outer mgc:  4.764757 
+##  50:    -148.20321:  12.6535  13.0515  13.2984  13.4146  13.4996  13.5259  13.5821  13.5848  13.6592 -2.91016 -3.30475 -3.53499  1.02757  1.06720 0.949204 0.546821
+## outer mgc:  2.652875 
+## outer mgc:  5.781415 
+## outer mgc:  5.111074 
+## outer mgc:  4.247673 
+## outer mgc:  3.112737 
+## outer mgc:  4.359516 
+## outer mgc:  6.626215 
+## outer mgc:  2.331996 
+## outer mgc:  3.315755 
+## outer mgc:  3.44932 
+##  60:    -148.82704:  12.6514  13.0526  13.2984  13.4165  13.5002  13.5313  13.5827  13.5828  13.6583 -2.95544 -3.36918 -3.59081  1.14369  1.12010 0.960962 0.559018
+## outer mgc:  4.953681 
+## outer mgc:  2.796314 
+## outer mgc:  3.043995 
+## outer mgc:  4.877737 
+## outer mgc:  2.07652 
+## outer mgc:  5.309608 
+## outer mgc:  2.030264 
+## outer mgc:  4.333334 
+## outer mgc:  1.974471 
+## outer mgc:  4.485824 
+##  70:    -149.37296:  12.6504  13.0575  13.2925  13.4167  13.5017  13.5303  13.5821  13.5794  13.6582 -2.98083 -3.43008 -3.64769  1.28996  1.17716 0.973049 0.572074
+## outer mgc:  2.758399 
+## outer mgc:  5.331645 
+## outer mgc:  2.511409 
+## outer mgc:  4.870989 
+## outer mgc:  1.827084 
+## outer mgc:  4.282602 
+## outer mgc:  21.97172 
+## outer mgc:  6.364936 
+## outer mgc:  6.312591 
+## outer mgc:  1.879532 
+##  80:    -150.82281:  12.6489  13.0561  13.2963  13.4182  13.5027  13.5344  13.5864  13.5832  13.6629 -2.96975 -3.60275 -3.81316  1.84304  1.35412  1.00524 0.609599
+## outer mgc:  2.561844 
+## outer mgc:  12.03699 
+## outer mgc:  18.92973 
+## outer mgc:  8.427774 
+## outer mgc:  7.053549 
+## outer mgc:  3.819769 
+## outer mgc:  4.578864 
+## outer mgc:  2.354693 
+## outer mgc:  1.518598 
+## outer mgc:  2.998138 
+##  90:    -152.19353:  12.6409  13.0511  13.2942  13.4160  13.4997  13.5311  13.5880  13.5786  13.6594 -2.77797 -3.96248 -4.04511  2.99716  1.65216  1.04403 0.656423
+## outer mgc:  3.512485 
+## outer mgc:  2.588116 
+## outer mgc:  2.024832 
+## outer mgc:  2.567165 
+## outer mgc:  1.295265 
+## outer mgc:  1.624284 
+## outer mgc:  2.687316 
+## outer mgc:  1.991167 
+## outer mgc:  2.210849 
+## outer mgc:  1.029531 
+## 100:    -152.44976:  12.6382  13.0459  13.2882  13.4133  13.4961  13.5266  13.5794  13.5746  13.6578 -2.67218 -4.32057 -4.26269  3.35496  1.89145  1.07279 0.684451
+## outer mgc:  1.308226 
+## outer mgc:  3.930154 
+## outer mgc:  2.393149 
+## outer mgc:  2.730574 
+## outer mgc:  1.469198 
+## outer mgc:  0.5498009 
+## outer mgc:  0.91768 
+## outer mgc:  1.014139 
+## outer mgc:  0.5517267 
+## outer mgc:  0.1557512 
+## 110:    -152.76818:  12.6477  13.0508  13.2926  13.4169  13.4988  13.5311  13.5819  13.5777  13.6615 -2.70583 -6.71394 -6.04609  3.20102  3.74240  1.33784 0.958320
+## outer mgc:  0.1175347 
+## outer mgc:  0.09871232 
+## outer mgc:  0.07485712 
+## outer mgc:  0.03244703 
+## outer mgc:  0.01846222 
+## outer mgc:  0.006919995 
+## outer mgc:  0.001749512 
+## outer mgc:  0.0007411368 
+## outer mgc:  0.0003115637 
+## outer mgc:  6.99053e-05 
+## 120:    -152.77514:  12.6478  13.0507  13.2925  13.4168  13.4985  13.5310  13.5817  13.5772  13.6613 -2.71226 -11.1502 -9.38485  3.19854  7.13432  1.84841  1.49207
+## outer mgc:  3.384601e-05 
+## outer mgc:  1.691492e-05 
+## outer mgc:  7.646124e-06 
+## outer mgc:  3.928461e-06 
+## outer mgc:  2.601836e-06 
+## outer mgc:  1.346891e-06 
+## outer mgc:  8.319703e-07 
+## outer mgc:  5.119612e-07 
+## outer mgc:  1.050636e-06 
+## outer mgc:  1.050636e-06 
+## outer mgc:  0.08664684 
+## outer mgc:  0.0866467 
+## outer mgc:  1.0661 
+## outer mgc:  1.066098 
+## outer mgc:  1.170175 
+## outer mgc:  1.170175 
+## outer mgc:  1.155656 
+## outer mgc:  1.155655 
+## outer mgc:  0.8583144 
+## outer mgc:  0.8583148 
+## outer mgc:  0.6898001 
+## outer mgc:  0.6898005 
+## outer mgc:  0.6079306 
+## outer mgc:  0.6079305 
+## outer mgc:  0.4256937 
+## outer mgc:  0.4256941 
+## outer mgc:  0.5249737 
+## outer mgc:  0.5249743 
+## outer mgc:  0.009450559 
+## outer mgc:  0.00945179 
+## outer mgc:  1.050636e-06 
+## outer mgc:  1.050636e-06 
+## outer mgc:  1.050648e-06 
+## outer mgc:  1.050623e-06 
+## outer mgc:  0.002569859 
+## outer mgc:  0.002568987 
+## outer mgc:  1.050636e-06 
+## outer mgc:  1.050636e-06 
+## outer mgc:  1.050638e-06 
+## outer mgc:  1.050633e-06 
+## outer mgc:  1.050632e-06 
+## outer mgc:  1.050639e-06 
 ## outer mgc:  1
 faa.fit
-## armatrix model: log likelihood is 153.8796 Convergence OK</code></pre>
+## armatrix model: log likelihood is 152.7751 Convergence OK</code></pre>
 </div>
 </div>
 <div id="plots" class="section level2 tabset" number="2.3">
@@ -867,7 +862,7 @@ t5=ldply(newdata$age, function(xx){
 
 fec1fec2 &lt;-t5[t5$age==1, &quot;fecundity&quot;]/t5[t5$age==2, &quot;fecundity&quot;]
 fec1fec2
-## [1] 0.6345776
+## [1] 0.6400862
 #fecundity of age 1 is xx% that of age 2
 
 faafm &lt;- cbind(year=faafm$year,&#39;1&#39;=faaf[faaf$age==2,&#39;fecundity&#39;]*fec1fec2,faafm[,2:ncol(faafm)])
