@@ -10,11 +10,11 @@
 
 
 
-<meta name="date" content="2026-05-13" />
+<meta name="date" content="2026-11-26" />
 
 <title>Fecundity-at-age</title>
 
-<script src="site_libs/header-attrs-2.30/header-attrs.js"></script>
+<script src="site_libs/header-attrs-2.31/header-attrs.js"></script>
 <script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link href="site_libs/bootstrap-3.3.5/css/cosmo.min.css" rel="stylesheet" />
@@ -331,7 +331,10 @@ div.tocify {
     <div id="navbar" class="navbar-collapse collapse">
       <ul class="nav navbar-nav">
         <li>
-  <a href="1.0_faa.html">Read and analyze</a>
+  <a href="1.0_faa.html">Read and analyze Boudreau et al.</a>
+</li>
+<li>
+  <a href="1.0_faa_2026.html">Read and analyze Santo et al.</a>
 </li>
       </ul>
       <ul class="nav navbar-nav navbar-right">
@@ -354,20 +357,18 @@ div.tocify {
 
 
 <h1 class="title toc-ignore">Fecundity-at-age</h1>
-<h4 class="date">2026-05-13</h4>
+<h4 class="date">2026-11-26</h4>
 
 </div>
 
 
 <div id="set-up" class="section level1" number="1">
 <h1><span class="header-section-number">1</span> SET-UP</h1>
-<pre><code>## Warning: le package &#39;knitr&#39; a été compilé avec la version R 4.4.3</code></pre>
 <pre class="r"><code>source(&#39;../../0.0_settings.R&#39;)
-## Warning: le package &#39;ggplot2&#39; a été compilé avec la version R 4.4.3
-## Warning: le package &#39;zoo&#39; a été compilé avec la version R 4.4.3
-## Warning: le package &#39;TMB&#39; a été compilé avec la version R 4.4.3
+## Warning: le package &#39;PerformanceAnalytics&#39; a été compilé avec la version R 4.6.2
+## Warning: le package &#39;effects&#39; a été compilé avec la version R 4.6.2
 
-this.year &lt;- 2025</code></pre>
+this.year &lt;- 2026</code></pre>
 </div>
 <div id="input-data" class="section level1" number="2">
 <h1><span class="header-section-number">2</span> Input data</h1>
@@ -425,7 +426,7 @@ Plots</h2>
     geom_point()+
     facet_wrap(~variable,scale=&#39;free_x&#39;)
 ## Warning: Removed 31 rows containing missing values or values outside the scale range (`geom_point()`).</code></pre>
-<p><img src="1.0_faa_files/figure-html/plot_pel-1.png" width="864" style="display: block; margin: auto;" /></p>
+<p><img src="1.0_faa_files/figure-html/plot_pel-1.png" alt="" width="864" style="display: block; margin: auto;" /></p>
 </div>
 <div id="relationships-log" class="section level3" number="3.1.2">
 <h3><span class="header-section-number">3.1.2</span> relationships
@@ -434,18 +435,18 @@ Plots</h2>
     geom_point()+
     facet_wrap(~variable,scale=&#39;free_x&#39;)
 ## Warning: Removed 31 rows containing missing values or values outside the scale range (`geom_point()`).</code></pre>
-<p><img src="1.0_faa_files/figure-html/plot_pel_log-1.png" width="864" style="display: block; margin: auto;" /></p>
+<p><img src="1.0_faa_files/figure-html/plot_pel_log-1.png" alt="" width="864" style="display: block; margin: auto;" /></p>
 </div>
 <div id="pairs" class="section level3" number="3.1.3">
 <h3><span class="header-section-number">3.1.3</span> pairs</h3>
 <pre class="r"><code>d &lt;- pel[,c(&#39;length&#39;,&#39;weight&#39;,&#39;age&#39;,&#39;weight_gonads&#39;,&#39;doy&#39;,&#39;gsi&#39;,&#39;fecundity&#39;)]
 suppressWarnings(chart.Correlation(d, histogram = TRUE, method = &quot;pearson&quot;))</code></pre>
-<p><img src="1.0_faa_files/figure-html/plot_pelpairs-1.png" width="1536" style="display: block; margin: auto;" /></p>
+<p><img src="1.0_faa_files/figure-html/plot_pelpairs-1.png" alt="" width="1536" style="display: block; margin: auto;" /></p>
 </div>
 <div id="pairs-log" class="section level3" number="3.1.4">
 <h3><span class="header-section-number">3.1.4</span> pairs (log)</h3>
 <pre class="r"><code>suppressWarnings(chart.Correlation(log(d), histogram = TRUE, method = &quot;pearson&quot;))</code></pre>
-<p><img src="1.0_faa_files/figure-html/plot_pelpairs_log-1.png" width="1536" style="display: block; margin: auto;" /></p>
+<p><img src="1.0_faa_files/figure-html/plot_pelpairs_log-1.png" alt="" width="1536" style="display: block; margin: auto;" /></p>
 </div>
 </div>
 <div id="linear-models" class="section level2" number="3.2">
@@ -550,7 +551,7 @@ pelo &lt;- pel[pel$age!=15 &amp; !is.na(pel$age),]
 # gonad weight
 quantile(bio[bio$matur==5 &amp; !is.na(bio$matur) &amp; !is.na(bio$wgonad),&#39;wgonad&#39;]*1000,c(0.005,0.995))
 ##     0.5%    99.5% 
-##  12.2955 181.8465
+##  12.3267 181.7961
 pelo &lt;- pelo[pelo$weight_gonads&lt;200,] # weights above 200g are unrealistic
 
 nrow(pelo)
@@ -608,13 +609,14 @@ Model info</h3>
 <h4><span class="header-section-number">3.4.2.2</span> Validation 1</h4>
 <pre class="r"><code>
 plot(this.m, which.plots = c(1,2,5,6) )</code></pre>
-<p><img src="1.0_faa_files/figure-html/plot_modvalid1-1.png" width="384" style="display: block; margin: auto;" /><img src="1.0_faa_files/figure-html/plot_modvalid1-2.png" width="384" style="display: block; margin: auto;" /><img src="1.0_faa_files/figure-html/plot_modvalid1-3.png" width="384" style="display: block; margin: auto;" /><img src="1.0_faa_files/figure-html/plot_modvalid1-4.png" width="384" style="display: block; margin: auto;" /></p>
+<p><img src="1.0_faa_files/figure-html/plot_modvalid1-1.png" alt="" width="384" style="display: block; margin: auto;" /><img src="1.0_faa_files/figure-html/plot_modvalid1-2.png" alt="" width="384" style="display: block; margin: auto;" /><img src="1.0_faa_files/figure-html/plot_modvalid1-3.png" alt="" width="384" style="display: block; margin: auto;" /><img src="1.0_faa_files/figure-html/plot_modvalid1-4.png" alt="" width="384" style="display: block; margin: auto;" /></p>
 </div>
 <div id="validation-2" class="section level4" number="3.4.2.3">
 <h4><span class="header-section-number">3.4.2.3</span> Validation 2</h4>
 <pre class="r"><code>p &lt;-ggeffects::ggeffect(this.m) 
-grid.arrange(plot(p[[1]]),plot(p[[2]]),nrow=1)</code></pre>
-<p><img src="1.0_faa_files/figure-html/plot_mod_valid2-1.png" width="864" style="display: block; margin: auto;" /></p>
+grid.arrange(plot(p[[1]]),plot(p[[2]]),nrow=1)
+## Warning: Removed 1 row containing missing values or values outside the scale range (`geom_ribbon()`).</code></pre>
+<p><img src="1.0_faa_files/figure-html/plot_mod_valid2-1.png" alt="" width="864" style="display: block; margin: auto;" /></p>
 <pre class="r"><code>
 va2a &lt;- ggeffects::predict_response(this.m, terms = &quot;gsi&quot;)
 ## Model has log-transformed response. Back-transforming predictions to original response scale. Standard errors are still on the transformed scale.
@@ -639,9 +641,10 @@ ggarrange(v1,v2,nrow=1, align=&quot;hv&quot;)
 ## Warning in scale_y_continuous(trans = &quot;log10&quot;): log-10 transformation introduced infinite values.
 ## log-10 transformation introduced infinite values.
 ## Warning in scale_x_continuous(trans = &quot;log10&quot;): log-10 transformation introduced infinite values.
+## Warning: Removed 1 row containing missing values or values outside the scale range (`geom_ribbon()`).
 ## Warning: Removed 1 row containing missing values or values outside the scale range (`geom_point()`).
 ## Removed 1 row containing missing values or values outside the scale range (`geom_point()`).</code></pre>
-<p><img src="1.0_faa_files/figure-html/plot_mod_valid2-2.png" width="864" style="display: block; margin: auto;" /></p>
+<p><img src="1.0_faa_files/figure-html/plot_mod_valid2-2.png" alt="" width="864" style="display: block; margin: auto;" /></p>
 </div>
 </div>
 </div>
@@ -651,7 +654,7 @@ ggarrange(v1,v2,nrow=1, align=&quot;hv&quot;)
 <div id="outlier-removal-1" class="section level2" number="4.1">
 <h2><span class="header-section-number">4.1</span> Outlier removal</h2>
 <pre class="r"><code>nrow(bio.faa)
-## [1] 5482
+## [1] 5475
 
 # month (no &quot;pre-spawners&quot; after July)
 bio.faa &lt;- bio.faa[bio.faa$month &lt;8,]
@@ -679,7 +682,7 @@ for outliers</h2>
 <h3><span class="header-section-number">4.2.1</span> outliers AL</h3>
 <pre class="r"><code>ggplot(bio.faa,aes(x=age,y=length,col=outlierAL))+geom_point()
 ## Warning: Removed 7 rows containing missing values or values outside the scale range (`geom_point()`).</code></pre>
-<p><img src="1.0_faa_files/figure-html/plot%20out_al-1.png" width="864" style="display: block; margin: auto;" /></p>
+<p><img src="1.0_faa_files/figure-html/plot%20out_al-1.png" alt="" width="864" style="display: block; margin: auto;" /></p>
 <pre class="r"><code>bio.faa &lt;- bio.faa[!bio.faa$outlierAL,]
 bio.faa$outlierAL &lt;- NULL</code></pre>
 </div>
@@ -687,14 +690,14 @@ bio.faa$outlierAL &lt;- NULL</code></pre>
 <h3><span class="header-section-number">4.2.2</span> outliers LW</h3>
 <pre class="r"><code>ggplot(bio.faa,aes(x=log(length),y=log(weight),col=outlierLW))+geom_point()
 ## Warning: Removed 7 rows containing missing values or values outside the scale range (`geom_point()`).</code></pre>
-<p><img src="1.0_faa_files/figure-html/plot%20out_lw-1.png" width="864" style="display: block; margin: auto;" /></p>
+<p><img src="1.0_faa_files/figure-html/plot%20out_lw-1.png" alt="" width="864" style="display: block; margin: auto;" /></p>
 <pre class="r"><code>bio.faa &lt;- bio.faa[!bio.faa$outlierLW,]
 bio.faa$outlierLW &lt;- NULL</code></pre>
 </div>
 <div id="outliers-gsi" class="section level3" number="4.2.3">
 <h3><span class="header-section-number">4.2.3</span> outliers GSI</h3>
 <pre class="r"><code>ggplot(bio.faa,aes(x=as.factor(ageplus),y=gsi))+geom_boxplot()</code></pre>
-<p><img src="1.0_faa_files/figure-html/plot%20out_gsi-1.png" width="864" style="display: block; margin: auto;" /></p>
+<p><img src="1.0_faa_files/figure-html/plot%20out_gsi-1.png" alt="" width="864" style="display: block; margin: auto;" /></p>
 </div>
 </div>
 <div id="comparison-pelletier" class="section level2" number="4.3">
@@ -710,7 +713,7 @@ comb$id &lt;- 1:nrow(comb)
 combm &lt;- melt(comb,id=c(&#39;id&#39;,&#39;data&#39;))
 ggplot(combm,aes(x=data,y=value,col=data))+geom_boxplot()+facet_wrap(~variable,scale=&#39;free_y&#39;)
 ## Warning: Removed 31 rows containing non-finite outside the scale range (`stat_boxplot()`).</code></pre>
-<p><img src="1.0_faa_files/figure-html/data_comp-1.png" width="864" style="display: block; margin: auto;" /></p>
+<p><img src="1.0_faa_files/figure-html/data_comp-1.png" alt="" width="864" style="display: block; margin: auto;" /></p>
 </div>
 <div id="which-months-to-include" class="section level2" number="4.4">
 <h2><span class="header-section-number">4.4</span> Which months to
@@ -730,7 +733,7 @@ ggplot(bio.faa,aes(x=as.factor(month),y=gsi))+
     geom_boxplot(aes(fill=as.factor(month)))+
     geom_text(data=n,aes(y=Inf,label=n),vjust=1.1)+
     facet_wrap(~ageplus)</code></pre>
-<p><img src="1.0_faa_files/figure-html/pred_months-1.png" width="864" style="display: block; margin: auto;" /></p>
+<p><img src="1.0_faa_files/figure-html/pred_months-1.png" alt="" width="864" style="display: block; margin: auto;" /></p>
 </div>
 <div id="sample-date-over-time" class="section level4" number="4.4.1.2">
 <h4><span class="header-section-number">4.4.1.2</span> sample date over
@@ -738,7 +741,7 @@ time</h4>
 <pre class="r"><code>dates &lt;- ddply(bio.faa,c(&#39;year&#39;),summarise,mu=mean(doy),low=mu-2*sd(doy),high=mu+2*sd(doy))
 ggplot(dates,aes(x=year,y=mu))+geom_point()+geom_errorbar(aes(ymin=low,ymax=high))+
     labs(y=&#39;Average sample date&#39;,x=&#39;Year&#39;)</code></pre>
-<p><img src="1.0_faa_files/figure-html/pred_year-1.png" width="864" style="display: block; margin: auto;" /></p>
+<p><img src="1.0_faa_files/figure-html/pred_year-1.png" alt="" width="864" style="display: block; margin: auto;" /></p>
 </div>
 </div>
 </div>
@@ -768,7 +771,7 @@ Plots</h2>
     geom_point()+
     geom_line()+
     facet_wrap(~ageplus) + xlab(&quot;Année | Year&quot;) + ylab(&quot;Fécondité | Fecundity (&#39;000)&quot;)</code></pre>
-<p><img src="1.0_faa_files/figure-html/plot_faaraw-1.png" width="768" style="display: block; margin: auto;" /></p>
+<p><img src="1.0_faa_files/figure-html/plot_faaraw-1.png" alt="" width="768" style="display: block; margin: auto;" /></p>
 </div>
 <div id="faa-vs-pelletier" class="section level3" number="5.2.2">
 <h3><span class="header-section-number">5.2.2</span> FAA vs
@@ -781,7 +784,7 @@ ggplot(faa[faa$n&gt;=minf,])+
     geom_line(aes(x=year,y=fec))+
     facet_wrap(~ageplus)+
     labs(y=&#39;Fecundity&#39;,x=&#39;Year&#39;)</code></pre>
-<p><img src="1.0_faa_files/figure-html/plot_faarawpel-1.png" width="864" style="display: block; margin: auto;" /></p>
+<p><img src="1.0_faa_files/figure-html/plot_faarawpel-1.png" alt="" width="864" style="display: block; margin: auto;" /></p>
 </div>
 <div id="predicted-fec-gsi" class="section level3" number="5.2.3">
 <h3><span class="header-section-number">5.2.3</span> predicted
@@ -791,7 +794,7 @@ fec-gsi</h3>
     geom_point()+
     labs(y=&#39;Fecundity&#39;,x=&#39;GSI&#39;)
 ## Warning: Removed 1 row containing missing values or values outside the scale range (`geom_point()`).</code></pre>
-<p><img src="1.0_faa_files/figure-html/plot_predfecgsi-1.png" width="864" style="display: block; margin: auto;" /></p>
+<p><img src="1.0_faa_files/figure-html/plot_predfecgsi-1.png" alt="" width="864" style="display: block; margin: auto;" /></p>
 </div>
 <div id="predicted-fec-age" class="section level3" number="5.2.4">
 <h3><span class="header-section-number">5.2.4</span> predicted
@@ -800,7 +803,7 @@ fec-age</h3>
     geom_boxplot(data=pelo[!is.na(pelo$ageplus),],aes(y=fecundity,group=ageplus),fill=&#39;orange&#39;,col=&#39;darkgoldenrod&#39;)+
     geom_point()+
     labs(y=&#39;Fecundity&#39;,x=&#39;Age&#39;)</code></pre>
-<p><img src="1.0_faa_files/figure-html/plot_predfecage-1.png" width="864" style="display: block; margin: auto;" /></p>
+<p><img src="1.0_faa_files/figure-html/plot_predfecage-1.png" alt="" width="864" style="display: block; margin: auto;" /></p>
 </div>
 <div id="n" class="section level3" number="5.2.5">
 <h3><span class="header-section-number">5.2.5</span> n</h3>
@@ -811,7 +814,7 @@ fec-age</h3>
     labs(y=&#39;Age&#39;,x=&#39;Year&#39;)+
     scale_x_continuous(expand = c(0,0))+
     scale_y_discrete(expand=c(0,0))</code></pre>
-<p><img src="1.0_faa_files/figure-html/plot_n-1.png" width="864" style="display: block; margin: auto;" /></p>
+<p><img src="1.0_faa_files/figure-html/plot_n-1.png" alt="" width="864" style="display: block; margin: auto;" /></p>
 </div>
 <div id="gsi" class="section level3" number="5.2.6">
 <h3><span class="header-section-number">5.2.6</span> GSI</h3>
@@ -822,7 +825,7 @@ fec-age</h3>
     facet_wrap(~ageplus)+
     labs(x=&#39;Année | Year&#39;,y=&#39;Indice gonado-somatique\nGonadosomatique index (%)&#39;)
 ## `geom_smooth()` using method = &#39;gam&#39; and formula = &#39;y ~ s(x, bs = &quot;cs&quot;)&#39;</code></pre>
-<p><img src="1.0_faa_files/figure-html/plot_gsiyear-1.png" width="768" style="display: block; margin: auto;" /></p>
+<p><img src="1.0_faa_files/figure-html/plot_gsiyear-1.png" alt="" width="768" style="display: block; margin: auto;" /></p>
 </div>
 </div>
 </div>
@@ -851,24 +854,24 @@ plots</h2>
 <div id="waa" class="section level3" number="6.2.1">
 <h3><span class="header-section-number">6.2.1</span> waa</h3>
 <pre class="r"><code>armatrix.waa(faa.fit,ylab=&#39;Fecundity&#39;)+scale_color_viridis_d()</code></pre>
-<p><img src="1.0_faa_files/figure-html/faa_final-1.png" width="480" style="display: block; margin: auto;" /></p>
+<p><img src="1.0_faa_files/figure-html/faa_final-1.png" alt="" width="480" style="display: block; margin: auto;" /></p>
 </div>
 <div id="predicted-obs" class="section level3" number="6.2.2">
 <h3><span class="header-section-number">6.2.2</span> Predicted obs</h3>
 <pre class="r"><code>armatrix.predobs(faa.fit,scale=&#39;free&#39;,ncol=3)
-## Warning: Removed 292 rows containing missing values or values outside the scale range (`geom_point()`).</code></pre>
-<p><img src="1.0_faa_files/figure-html/faa_predobs-1.png" width="960" style="display: block; margin: auto;" /></p>
+## Warning: Removed 301 rows containing missing values or values outside the scale range (`geom_point()`).</code></pre>
+<p><img src="1.0_faa_files/figure-html/faa_predobs-1.png" alt="" width="960" style="display: block; margin: auto;" /></p>
 </div>
 <div id="predicted" class="section level3" number="6.2.3">
 <h3><span class="header-section-number">6.2.3</span> Predicted</h3>
 <pre class="r"><code>armatrix.pred(faa.fit,scale=&#39;free&#39;,ncol=3)</code></pre>
-<p><img src="1.0_faa_files/figure-html/faa_pred-1.png" width="960" style="display: block; margin: auto;" /></p>
+<p><img src="1.0_faa_files/figure-html/faa_pred-1.png" alt="" width="960" style="display: block; margin: auto;" /></p>
 </div>
 <div id="resid-bubble" class="section level3" number="6.2.4">
 <h3><span class="header-section-number">6.2.4</span> Resid bubble</h3>
 <pre class="r"><code>armatrix.res(faa.fit)
-## Warning: Removed 292 rows containing missing values or values outside the scale range (`geom_point()`).</code></pre>
-<p><img src="1.0_faa_files/figure-html/faa_res-1.png" width="960" style="display: block; margin: auto;" /></p>
+## Warning: Removed 301 rows containing missing values or values outside the scale range (`geom_point()`).</code></pre>
+<p><img src="1.0_faa_files/figure-html/faa_res-1.png" alt="" width="960" style="display: block; margin: auto;" /></p>
 </div>
 <div id="resid-dot" class="section level3" number="6.2.5">
 <h3><span class="header-section-number">6.2.5</span> Resid dot</h3>
@@ -889,25 +892,25 @@ d &lt;- faa.fit$output
         geom_hline(yintercept = 0, linetype = &quot;dashed&quot;) + labs(y = &quot;&quot;, 
         x = &quot;Prédiction | Predicted&quot;)
     grid.arrange(p1, p2, p3, p4, ncol = 2, left = &quot;Résidus standardisés | Standardized residuals&quot;)
-## Warning: Removed 292 rows containing non-finite outside the scale range (`stat_smooth()`).
-## Warning: Removed 292 rows containing missing values or values outside the scale range (`geom_text()`).
-## Warning: Removed 313 rows containing non-finite outside the scale range (`stat_smooth()`).
-## Warning: Removed 313 rows containing missing values or values outside the scale range (`geom_point()`).
-## Warning: Removed 292 rows containing missing values or values outside the scale range (`geom_point()`).
-## Removed 292 rows containing missing values or values outside the scale range (`geom_point()`).</code></pre>
-<p><img src="1.0_faa_files/figure-html/faa_res2-1.png" width="960" style="display: block; margin: auto;" /></p>
+## Warning: Removed 301 rows containing non-finite outside the scale range (`stat_smooth()`).
+## Warning: Removed 301 rows containing missing values or values outside the scale range (`geom_text()`).
+## Warning: Removed 322 rows containing non-finite outside the scale range (`stat_smooth()`).
+## Warning: Removed 322 rows containing missing values or values outside the scale range (`geom_point()`).
+## Warning: Removed 301 rows containing missing values or values outside the scale range (`geom_point()`).
+## Removed 301 rows containing missing values or values outside the scale range (`geom_point()`).</code></pre>
+<p><img src="1.0_faa_files/figure-html/faa_res2-1.png" alt="" width="960" style="display: block; margin: auto;" /></p>
 </div>
 <div id="effects" class="section level3" number="6.2.6">
 <h3><span class="header-section-number">6.2.6</span> effects</h3>
 <pre class="r"><code>armatrix.effects(faa.fit)</code></pre>
-<p><img src="1.0_faa_files/figure-html/faa_effects-1.png" width="960" style="display: block; margin: auto;" /></p>
+<p><img src="1.0_faa_files/figure-html/faa_effects-1.png" alt="" width="960" style="display: block; margin: auto;" /></p>
 </div>
 <div id="cvs" class="section level3" number="6.2.7">
 <h3><span class="header-section-number">6.2.7</span> cvs</h3>
 <p>Only interesting if shrink argument is used.</p>
 <pre class="r"><code>armatrix.cvs(faa.fit,scale=&#39;free&#39;,ncol=3)
-## Warning: Removed 44 rows containing missing values or values outside the scale range (`geom_line()`).</code></pre>
-<p><img src="1.0_faa_files/figure-html/faa_cv-1.png" width="960" style="display: block; margin: auto;" /></p>
+## Warning: Removed 153 rows containing missing values or values outside the scale range (`geom_line()`).</code></pre>
+<p><img src="1.0_faa_files/figure-html/faa_cv-1.png" alt="" width="960" style="display: block; margin: auto;" /></p>
 </div>
 </div>
 </div>
@@ -941,7 +944,7 @@ ggsave(filename = paste0(&#39;../../img/&#39; ,this.year,&#39;/faa&#39;,this.yea
 
 
 p  + labs(x = &#39;Year&#39;, y = &#39;Fecundity (thousands)&#39;, col = &#39;Age&#39;)</code></pre>
-<p><img src="1.0_faa_files/figure-html/faa_result-1.png" width="864" style="display: block; margin: auto;" /></p>
+<p><img src="1.0_faa_files/figure-html/faa_result-1.png" alt="" width="864" style="display: block; margin: auto;" /></p>
 <pre class="r"><code>ggsave(filename = paste0(&#39;../../img/&#39; ,this.year,&#39;/faa&#39;,this.year,&#39;.png&#39;),units = &#39;cm&#39;,height = 8,width = 14)
 </code></pre>
 </div>

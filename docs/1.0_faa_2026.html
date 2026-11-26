@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+<meta name="date" content="2026-11-26" />
+
+<title>Fecundity-at-age using Santo et al. this review</title>
+
+<script src="site_libs/header-attrs-2.31/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/cosmo.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<script src="site_libs/navigation-1.1/codefolding.js"></script>
+<link href="site_libs/highlightjs-9.12.0/textmate.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+<link rel="stylesheet" href="styles.css" type="text/css" />
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+<style type="text/css">
+.code-folding-btn { margin-bottom: 4px; }
+</style>
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+.tocify-subheader {
+  display: inline;
+}
+.tocify-subheader .tocify-item {
+  font-size: 0.95em;
+}
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">Mackerel Fecundity at age</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="1.0_faa.html">Read and analyze Boudreau et al.</a>
+</li>
+<li>
+  <a href="1.0_faa.html">Read and analyze Santo et al.</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+<div class="btn-group pull-right float-right">
+<button type="button" class="btn btn-default btn-xs btn-secondary btn-sm dropdown-toggle" data-toggle="dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span>Code</span> <span class="caret"></span></button>
+<ul class="dropdown-menu dropdown-menu-right" style="min-width: 50px;">
+<li><a id="rmd-show-all-code" href="#">Show All Code</a></li>
+<li><a id="rmd-hide-all-code" href="#">Hide All Code</a></li>
+</ul>
+</div>
+
+
+
+<h1 class="title toc-ignore">Fecundity-at-age using Santo et al. this
+review</h1>
+<h4 class="date">2026-11-26</h4>
+
+</div>
+
+
+<div id="set-up" class="section level1" number="1">
+<h1><span class="header-section-number">1</span> SET-UP</h1>
+<pre class="r"><code>source(&#39;../../0.0_settings.R&#39;)
+## Warning: le package &#39;PerformanceAnalytics&#39; a été compilé avec la version R 4.6.2
+## Warning: le package &#39;effects&#39; a été compilé avec la version R 4.6.2
+
+this.year &lt;- 2026</code></pre>
+</div>
+<div id="input-data" class="section level1" number="2">
+<h1><span class="header-section-number">2</span> Input data</h1>
+<div id="read" class="section level2" number="2.1">
+<h2><span class="header-section-number">2.1</span> Read</h2>
+<pre class="r"><code># Pelletier data
+pel &lt;- read_csv(&#39;../../data/pelletier.csv&#39;, locale=locale(encoding=&quot;Latin1&quot;))
+DataFec=read_csv2(&quot;../../data/fec_counts_2021_2022.csv&quot;, locale=locale(encoding=&quot;Latin1&quot;))
+DataMetaUS=read_csv(&quot;../../data/fec_meta_USA.csv&quot;, locale=locale(encoding=&quot;Latin1&quot;))
+
+# bio data
+new &lt;- T #1st time set to TRUE
+if(new){
+    bio &lt;- get.bio(species=&#39;maquereau&#39;,user=imlp.user,password=imlp.pass)
+    write_csv(bio,file=paste0(&#39;../../Rdata/csv/bio_&#39;,Sys.Date(),&#39;.csv&#39;))
+    save(bio,file=paste0(&#39;../../Rdata/bio_&#39;,Sys.Date(),&#39;.Rdata&#39;))
+}else{
+    df &lt;- file.info(list.files(&quot;../../Rdata/&quot;, full.names = T,pattern=&quot;bio_&quot;))
+    load(rownames(df)[which.max(df$mtime)])
+    df &lt;- file.info(list.files(&quot;../../Rdata/csv&quot;, full.names = T,pattern=&quot;bio_&quot;))
+    load(rownames(df)[which.max(df$mtime)])
+    bio&lt;- read_csv(file=rownames(df)[which.max(df$mtime)], locale=locale(encoding=&quot;Latin1&quot;))
+}</code></pre>
+</div>
+<div id="fecundity-data" class="section level2" number="2.2">
+<h2><span class="header-section-number">2.2</span> Fecundity data</h2>
+<pre class="r"><code>
+## bio data
+# subset
+bio.faa &lt;-bio |&gt;  mutate(doy = lubridate::yday(as.Date(paste(year,month,day,sep=&#39;/&#39;))),
+                         agef =pmin(agef, 10),
+                         wgonad= wgonad*1000, # same unit as pelletier (g)
+                         weight= weight*1000,
+                         gsi=wgonad/weight*100) |&gt; 
+    filter(matur==5, sex==&quot;F&quot;, agef &gt;0, !is.na(agef) &amp; !is.na(wgonad) &amp; !is.na(weight)) |&gt; 
+    dplyr::select(sample.id, id,year,month,matur,sex,wgonad,agef,weight,length.frozen,doy, gsi) |&gt; 
+    dplyr::rename(age=agef, length=length.frozen)
+# length kept to help identify potentially wrong ages
+# 3 males of age 1 stage 5 0 female so not selected
+
+# remove fish with ages that cannot be trusted, based on their length (see 3.0_caa))
+detect_outlier &lt;- function(x){
+  Q1 &lt;- quantile(x, 0.05, na.rm = TRUE)
+  Q3 &lt;- quantile(x, 0.90, na.rm = TRUE)
+  IQR &lt;- Q3 - Q1
+  x &gt; Q3 + 1.5 * IQR | x &lt; Q1 - 1.5 * IQR
+}
+#Function to Remove Outliers
+remove_outlier &lt;- function(dataframe,columns=names(dataframe)){
+  for(col in columns){
+    dataframe &lt;- dataframe[!detect_outlier(dataframe[[col]]),]
+  }
+  dataframe
+}
+
+bio.faa &lt;- ddply(bio.faa,c(&#39;age&#39;),transform,outlierAL=remove_outlier(length))  
+bio.faa[is.na(bio.faa$outlierAL),&#39;outlierAL&#39;] &lt;- FALSE
+
+bio.faa &lt;- bio.faa[bio.faa$weight&gt;0,]# incorrect weights
+
+lw &lt;- lm(log(bio.faa$weight)~log(bio.faa$length))
+bio.faa[!is.na(bio.faa$length),&#39;outlierLW&#39;] &lt;- abs(residuals(lw))&gt;sd(residuals(lw))*3
+bio.faa[is.na(bio.faa$outlierLW),&#39;outlierLW&#39;] &lt;- FALSE
+
+# gsi
+bio.faa &lt;- bio.faa[bio.faa$gsi&lt;33,] # one with gsi =35% (more than one third of this fish is gonad...)
+bio.faa &lt;- bio.faa[bio.faa$gsi&gt;3.4,]  # sma
+
+bio.faa &lt;- bio.faa[!bio.faa$outlierAL==0,]
+bio.faa &lt;- bio.faa[!bio.faa$outlierLW==TRUE,]
+
+bio.faa$outlierAL &lt;- NULL
+n &lt;- ddply(bio.faa,c(&#39;age&#39;,&#39;month&#39;),summarise,n=length(year))
+
+
+
+DataFec2021=inner_join(bio.faa |&gt; filter(year==2021) |&gt; 
+  mutate(country=&quot;CAN&quot;,
+         ID=paste(sample.id, id, country, sep=&quot;_&quot;)), DataFec%&gt;%
+  mutate(ID=paste(trip, fish_id, country, sep=&quot;_&quot;)), by = c(&quot;ID&quot;, &quot;country&quot;)) #database with CANADA only
+
+DataFec2021 &lt;- DataFec2021 %&gt;% 
+  filter(trip != &quot;69209&quot;, trip != &quot;69210&quot;) %&gt;% # ces deux trip ont ete retires car incertitude sur les valeurs des metadonnees liées (donnent tous des outlier dans les data, et age = 9 alors que age max retrouvé ailleurs=7)--&gt;a discuter
+  filter(matur == &quot;5&quot;) %&gt;% # on ne garde que les poissons avec un stade 5 de maturity des gonades, 10 poissons sont alors exclus (9 de stade 4 et 1 de stade 6)
+  mutate(across(c(&quot;wgonad&quot;, &quot;weight&quot;), as.numeric),
+    volumePip = 1, # volume de la pipette stample= 1mL)
+    fecundity = round((
+      rowMeans(across(SS1:SS7), na.rm = T) * dilution_ml / volumePip) * 2), # calcul fecondity selon Walsh1983/zoo AVEC X2 car comptage sur une gonade (donc x2 pour le total)
+    gsi = (wgonad / weight) * 100,
+    period=&quot;Data2021&quot;
+  ) 
+
+####Comb 1986 et 2021####
+## Pelletier data
+# add variables
+Pel86=pel %&gt;%
+    dplyr::rename(wgonad=weight_gonads) |&gt; 
+  mutate(age=pmin(age, 10),
+         gsi=wgonad/weight*100,
+         period=&quot;Data1986&quot;) 
+
+
+cols &lt;- c(&#39;weight&#39;,&#39;age&#39;,&#39;wgonad&#39;,&#39;gsi&#39;,&#39;fecundity&#39;,&#39;length&#39;,&#39;period&#39;)
+comb10 &lt;- bind_rows(Pel86 |&gt;  dplyr::select(all_of(cols)),
+DataFec2021 |&gt;  dplyr::select(all_of(cols))) |&gt; 
+ filter(wgonad&lt;=200,
+         !is.na(age))
+</code></pre>
+<div id="gam" class="section level3" number="2.2.1">
+<h3><span class="header-section-number">2.2.1</span> GAM</h3>
+<pre class="r"><code>gam_fec=gam(log(fecundity) ~ s(log(gsi))+s((log(age)), k=9),data = comb10, na.action=&quot;na.fail&quot;, family= &quot;gaussian&quot;, method = &quot;REML&quot;)
+m=gam_fec
+
+plot(gam_fec)</code></pre>
+<p><img src="1.0_faa_2026_files/figure-html/gam_fec-1.png" alt="" width="864" style="display: block; margin: auto;" /><img src="1.0_faa_2026_files/figure-html/gam_fec-2.png" alt="" width="864" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>gam.check(gam_fec)</code></pre>
+<p><img src="1.0_faa_2026_files/figure-html/gam_fec-3.png" alt="" width="864" style="display: block; margin: auto;" /></p>
+<pre><code>## 
+## Method: REML   Optimizer: outer newton
+## full convergence after 5 iterations.
+## Gradient range [-1.090541e-10,9.540368e-12]
+## (score 97.87947 &amp; scale 0.1070246).
+## Hessian positive definite, eigenvalue range [0.6241899,143.5095].
+## Model rank =  18 / 18 
+## 
+## Basis dimension (k) checking results. Low p-value (k-index&lt;1) may
+## indicate that k is too low, especially if edf is close to k&#39;.
+## 
+##               k&#39;  edf k-index p-value    
+## s(log(gsi)) 9.00 2.74    0.91    0.04 *  
+## s(log(age)) 8.00 2.56    0.86  &lt;2e-16 ***
+## ---
+## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1
+
+save(gam_fec, file=paste0(&quot;../../Rdata/Santo_fecundityGAM.Rdata&quot;))
+</code></pre>
+</div>
+<div id="predictions" class="section level3" number="2.2.2">
+<h3><span class="header-section-number">2.2.2</span> predictions</h3>
+<pre class="r"><code>load(&quot;../../Rdata/Santo_fecundityGAM.Rdata&quot;)
+m=gam_fec
+df2=bio.faa
+
+B &lt;- 1000
+beta_sim &lt;- mvrnorm(B,mu = coef(m), Sigma = vcov(m))
+X &lt;- predict(m, df2, type=&quot;lpmatrix&quot;)
+sigma2 &lt;- summary(m)$scale
+pred.sim &lt;- exp(X %*% t(beta_sim) + sigma2/2)
+
+t5=ldply(sort(paste(df2$year, df2$age, sep=&quot;_&quot;)), function(xx){
+  rows &lt;- paste(df2$year, df2$age, sep=&quot;_&quot;)==xx
+  this &lt;- pred.sim[rows,,drop=FALSE]
+  cbind(
+    Y_age = xx,
+    mean = mean(this),
+    lwr =quantile(this, 0.025),
+    upr = quantile(this, 0.975)
+  )})
+
+t5=t5[!duplicated(t5),]
+t5=separate(data=t5, col=Y_age, into=c(&quot;year&quot;, &quot;age&quot;), sep=&quot;_&quot;)
+t5=t5 %&gt;% mutate(across(everything(), ~ suppressWarnings(as.numeric(.))))
+</code></pre>
+</div>
+<div id="smoothing" class="section level3" number="2.2.3">
+<h3><span class="header-section-number">2.2.3</span> Smoothing</h3>
+<pre class="r"><code>#______________________________________________________________________________
+#Armatrix all periods
+#______________________________________________________________________________
+t55=ldply(sort(paste(df2$year, df2$age, sep=&quot;_&quot;)), function(xx){
+  rows &lt;- paste(df2$year, df2$age, sep=&quot;_&quot;)==xx
+  this &lt;- pred.sim[rows,,drop=FALSE]
+  cbind(
+    Y_age = xx,
+    fec = mean(this),
+    fec.se=sd(this),
+    lwr =quantile(this, 0.025),
+    upr = quantile(this, 0.975),
+    n=nrow(this)
+  )
+})
+
+t55=t55[!duplicated(t55),]
+t55=separate(data=t55, col=Y_age, into=c(&quot;year&quot;, &quot;age&quot;), sep=&quot;_&quot;)
+t55=t55 %&gt;% mutate(across(everything(), ~ suppressWarnings(as.numeric(.))))
+
+minf &lt;- 5
+t55 &lt;- t55[t55$n&gt;=minf,]
+
+t55$cv &lt;- with(t55,fec.se/fec)
+all5 &lt;- expand.grid(year=1968:2025, age=min(t55$age):max(t55$age))
+T555 &lt;- merge(all5, t55, all.x = TRUE)
+
+faa.fit &lt;- armatrix.fit(year=T555$year,age=T555$age,x=T555$fec,cv=T555$cv,shrink.cv = 0.5)  # shrink reduces cv variability, not overall uncertainty
+## Warning in armatrix.fit(year = T555$year, age = T555$age, x = T555$fec, : cvs equal to 0/NA replaced by value of historic 95% quantile
+## Optimizing tape... Done
+## Matching hessian patterns... Done
+## outer mgc:  155.0767 
+## outer mgc:  155.0767 
+##   0:     608.38750:  12.6267  13.0518  13.2950  13.4238  13.4932  13.5199  13.5398  13.5349  13.5876  1.60944  1.60944  1.60944  0.00000  0.00000  0.00000  0.00000
+## outer mgc:  54.65566 
+## outer mgc:  306.9997 
+## outer mgc:  447.2386 
+## outer mgc:  79.59666 
+## outer mgc:  27.26484 
+## outer mgc:  40.0743 
+## outer mgc:  26.38395 
+## outer mgc:  23.86553 
+## outer mgc:  27.36639 
+## outer mgc:  21.00756 
+##  10:    -132.65599:  12.6651  13.0239  13.2898  13.3809  13.4780  13.5033  13.5659  13.5933  13.6557 -2.05689 -2.49385 -3.15932 0.685501 0.825157 0.870738 0.506141
+## outer mgc:  25.51236 
+## outer mgc:  18.67675 
+## outer mgc:  22.97133 
+## outer mgc:  17.17892 
+## outer mgc:  33.71819 
+## outer mgc:  36.7251 
+## outer mgc:  34.25349 
+## outer mgc:  27.17758 
+## outer mgc:  11.51776 
+## outer mgc:  17.96456 
+##  20:    -145.75686:  12.6563  13.0614  13.2775  13.4131  13.4899  13.5167  13.5766  13.5920  13.6649 -2.62828 -3.04662 -3.36461 0.819738 0.948075 0.918401 0.521891
+## outer mgc:  15.10672 
+## outer mgc:  12.05834 
+## outer mgc:  5.719205 
+## outer mgc:  8.936108 
+## outer mgc:  8.55325 
+## outer mgc:  12.80001 
+## outer mgc:  12.52658 
+## outer mgc:  14.89574 
+## outer mgc:  10.57732 
+## outer mgc:  11.97724 
+##  30:    -148.58206:  12.6488  13.0544  13.2946  13.4280  13.5017  13.5161  13.5847  13.5955  13.6541 -2.85945 -3.27233 -3.48182 0.957243  1.03117 0.942474 0.536874
+## outer mgc:  13.70708 
+## outer mgc:  16.18733 
+## outer mgc:  12.38757 
+## outer mgc:  7.409239 
+## outer mgc:  9.072641 
+## outer mgc:  13.26799 
+## outer mgc:  6.974348 
+## outer mgc:  2.897943 
+## outer mgc:  4.296889 
+## outer mgc:  2.602797 
+##  40:    -149.99422:  12.6540  13.0510  13.2971  13.4204  13.4995  13.5281  13.5807  13.5803  13.6592 -2.96562 -3.42859 -3.56758  1.16571  1.12850 0.964430 0.556409
+## outer mgc:  2.991958 
+## outer mgc:  2.443018 
+## outer mgc:  2.825746 
+## outer mgc:  2.382526 
+## outer mgc:  2.803762 
+## outer mgc:  2.308861 
+## outer mgc:  2.777894 
+## outer mgc:  2.181135 
+## outer mgc:  2.663592 
+## outer mgc:  2.363016 
+##  50:    -150.33783:  12.6495  13.0512  13.2975  13.4185  13.4990  13.5280  13.5800  13.5789  13.6584 -2.99146 -3.46628 -3.60945  1.24002  1.15746 0.972856 0.564401
+## outer mgc:  2.921688 
+## outer mgc:  2.496576 
+## outer mgc:  3.128123 
+## outer mgc:  2.404946 
+## outer mgc:  3.116437 
+## outer mgc:  2.198543 
+## outer mgc:  3.020526 
+## outer mgc:  1.996826 
+## outer mgc:  2.930904 
+## outer mgc:  1.937318 
+##  60:    -150.64838:  12.6487  13.0524  13.2970  13.4171  13.4992  13.5282  13.5800  13.5786  13.6586 -3.00517 -3.50231 -3.64902  1.32496  1.18772 0.980976 0.572459
+## outer mgc:  2.867953 
+## outer mgc:  1.906315 
+## outer mgc:  2.827825 
+## outer mgc:  1.875904 
+## outer mgc:  2.803793 
+## outer mgc:  1.846001 
+## outer mgc:  2.79054 
+## outer mgc:  1.816513 
+## outer mgc:  2.905277 
+## outer mgc:  1.787335 
+##  70:    -150.93655:  12.6479  13.0525  13.2964  13.4172  13.4991  13.5283  13.5800  13.5784  13.6588 -3.01207 -3.53654 -3.68879  1.41354  1.21640 0.988738 0.580164
+## outer mgc:  3.061075 
+## outer mgc:  1.758342 
+## outer mgc:  3.244132 
+## outer mgc:  1.729388 
+## outer mgc:  3.464411 
+## outer mgc:  1.700288 
+## outer mgc:  3.735192 
+## outer mgc:  1.670796 
+## outer mgc:  4.07431 
+## outer mgc:  1.651123 
+##  80:    -151.20703:  12.6469  13.0525  13.2958  13.4175  13.4990  13.5284  13.5799  13.5782  13.6591 -3.01693 -3.56960 -3.73132  1.50075  1.24279 0.996442 0.587612
+## outer mgc:  4.501723 
+## outer mgc:  1.64118 
+## outer mgc:  4.534111 
+## outer mgc:  1.630846 
+## outer mgc:  4.269324 
+## outer mgc:  1.620253 
+## outer mgc:  3.8531 
+## outer mgc:  1.609858 
+## outer mgc:  4.758066 
+## outer mgc:  1.599954 
+##  90:    -151.45847:  12.6457  13.0521  13.2945  13.4189  13.4986  13.5282  13.5796  13.5778  13.6591 -3.02578 -3.60159 -3.78098  1.57976  1.26682  1.00483 0.595379
+## outer mgc:  5.178238 
+## outer mgc:  1.588881 
+## outer mgc:  4.250083 
+## outer mgc:  1.576848 
+## outer mgc:  4.193444 
+## outer mgc:  1.564362 
+## outer mgc:  3.485674 
+## outer mgc:  1.551533 
+## outer mgc:  3.456632 
+## outer mgc:  1.538005 
+## 100:    -151.69957:  12.6452  13.0514  13.2959  13.4181  13.4985  13.5283  13.5795  13.5775  13.6592 -3.03458 -3.63436 -3.83623  1.65839  1.29102  1.01398 0.603699
+## outer mgc:  3.663105 
+## outer mgc:  1.523873 
+## outer mgc:  3.037847 
+## outer mgc:  12.24321 
+## outer mgc:  6.723144 
+## outer mgc:  8.449999 
+## outer mgc:  1.91652 
+## outer mgc:  2.490164 
+## outer mgc:  1.558706 
+## outer mgc:  8.393778 
+## 110:    -153.02049:  12.6153  13.0476  13.2912  13.4174  13.4964  13.5152  13.5773  13.5793  13.6644 -2.92153 -3.92824 -4.14550  2.42244  1.49977  1.06607 0.653874
+## outer mgc:  7.99027 
+## outer mgc:  5.466069 
+## outer mgc:  5.157212 
+## outer mgc:  6.199166 
+## outer mgc:  6.419799 
+## outer mgc:  6.034597 
+## outer mgc:  4.938477 
+## outer mgc:  1.986897 
+## outer mgc:  2.189136 
+## outer mgc:  4.436692 
+## 120:    -153.67328:  12.6379  13.0422  13.2904  13.4119  13.4958  13.5268  13.5753  13.5788  13.6596 -2.70640 -4.47420 -4.55860  3.30844  1.77615  1.11777 0.696930
+## outer mgc:  2.019376 
+## outer mgc:  2.276382 
+## outer mgc:  6.142607 
+## outer mgc:  4.915343 
+## outer mgc:  1.402553 
+## outer mgc:  2.528875 
+## outer mgc:  0.317559 
+## outer mgc:  0.3362837 
+## outer mgc:  0.3784069 
+## outer mgc:  0.2057314 
+## 130:    -153.87589:  12.6421  13.0482  13.2912  13.4159  13.4957  13.5272  13.5783  13.5757  13.6615 -2.71968 -6.88237 -6.37442  3.18756  3.06642  1.37331 0.913809
+## outer mgc:  0.1903222 
+## outer mgc:  0.2470918 
+## outer mgc:  0.1359764 
+## outer mgc:  0.07095695 
+## outer mgc:  0.04930776 
+## outer mgc:  0.02913188 
+## outer mgc:  0.007943354 
+## outer mgc:  0.003063302 
+## outer mgc:  0.003757661 
+## outer mgc:  0.001046663 
+## 140:    -153.87959:  12.6431  13.0484  13.2914  13.4162  13.4958  13.5278  13.5785  13.5761  13.6616 -2.72054 -10.9462 -9.50813  3.19667  5.22572  1.81740  1.29874
+## outer mgc:  0.0003851453 
+## outer mgc:  0.0005326369 
+## outer mgc:  0.0001779847 
+## outer mgc:  4.064211e-05 
+## outer mgc:  7.748698e-05 
+## outer mgc:  3.147433e-05 
+## outer mgc:  3.158778e-06 
+## outer mgc:  1.139533e-05 
+## outer mgc:  1.139533e-05 
+## outer mgc:  0.08782468 
+## outer mgc:  0.08783011 
+## outer mgc:  1.080456 
+## outer mgc:  1.080443 
+## outer mgc:  1.179257 
+## outer mgc:  1.179262 
+## outer mgc:  1.16451 
+## outer mgc:  1.164487 
+## outer mgc:  0.8641363 
+## outer mgc:  0.864144 
+## outer mgc:  0.6934449 
+## outer mgc:  0.6934663 
+## outer mgc:  0.6112281 
+## outer mgc:  0.6112396 
+## outer mgc:  0.4308784 
+## outer mgc:  0.4308812 
+## outer mgc:  0.530663 
+## outer mgc:  0.5306671 
+## outer mgc:  0.009426413 
+## outer mgc:  0.009428022 
+## outer mgc:  1.139533e-05 
+## outer mgc:  1.139533e-05 
+## outer mgc:  1.139538e-05 
+## outer mgc:  1.139528e-05 
+## outer mgc:  0.002561384 
+## outer mgc:  0.002560069 
+## outer mgc:  1.139533e-05 
+## outer mgc:  1.139533e-05 
+## outer mgc:  1.139534e-05 
+## outer mgc:  1.139532e-05 
+## outer mgc:  1.139531e-05 
+## outer mgc:  1.139534e-05 
+## outer mgc:  1
+faa.fit
+## armatrix model: log likelihood is 153.8796 Convergence OK</code></pre>
+</div>
+</div>
+<div id="plots" class="section level2 tabset" number="2.3">
+<h2 class="tabset"><span class="header-section-number">2.3</span>
+plots</h2>
+<div id="waa" class="section level3" number="2.3.1">
+<h3><span class="header-section-number">2.3.1</span> waa</h3>
+<pre class="r"><code>armatrix.waa(faa.fit,ylab=&#39;Fecundity&#39;)+scale_color_viridis_d()</code></pre>
+<p><img src="1.0_faa_2026_files/figure-html/faa_final-1.png" alt="" width="480" style="display: block; margin: auto;" /></p>
+</div>
+<div id="predicted-obs" class="section level3" number="2.3.2">
+<h3><span class="header-section-number">2.3.2</span> Predicted obs</h3>
+<pre class="r"><code>armatrix.predobs(faa.fit,scale=&#39;free&#39;,ncol=3)
+## Warning: Removed 292 rows containing missing values or values outside the scale range (`geom_point()`).</code></pre>
+<p><img src="1.0_faa_2026_files/figure-html/faa_predobs-1.png" alt="" width="960" style="display: block; margin: auto;" /></p>
+</div>
+<div id="predicted" class="section level3" number="2.3.3">
+<h3><span class="header-section-number">2.3.3</span> Predicted</h3>
+<pre class="r"><code>armatrix.pred(faa.fit,scale=&#39;free&#39;,ncol=3)</code></pre>
+<p><img src="1.0_faa_2026_files/figure-html/faa_pred-1.png" alt="" width="960" style="display: block; margin: auto;" /></p>
+</div>
+<div id="resid-bubble" class="section level3" number="2.3.4">
+<h3><span class="header-section-number">2.3.4</span> Resid bubble</h3>
+<pre class="r"><code>armatrix.res(faa.fit)
+## Warning: Removed 292 rows containing missing values or values outside the scale range (`geom_point()`).</code></pre>
+<p><img src="1.0_faa_2026_files/figure-html/faa_res-1.png" alt="" width="960" style="display: block; margin: auto;" /></p>
+</div>
+<div id="resid-dot" class="section level3" number="2.3.5">
+<h3><span class="header-section-number">2.3.5</span> Resid dot</h3>
+<pre class="r"><code>#armatrix.res2(faa.fit)
+#to make the plot bilingual
+d &lt;- faa.fit$output
+    d$cohort &lt;- with(d, year - age)
+    p1 &lt;- ggplot(d, aes(x = year, y = res)) + geom_text(aes(label = age), 
+        size = 2) + geom_hline(yintercept = 0, linetype = &quot;dashed&quot;) + 
+        labs(y = &quot;&quot;, x = &quot;Année | Year&quot;) + geom_smooth() +scale_x_continuous(breaks=seq(1970,2020,5), limits=c(1970, this.year))
+    p2 &lt;- ggplot(d, aes(x = cohort, y = res)) + geom_point(size = 1) + 
+        geom_hline(yintercept = 0, linetype = &quot;dashed&quot;) + labs(y = &quot;&quot;, 
+        x = &quot;Cohorte | Cohort&quot;) + geom_smooth()+scale_x_continuous(breaks=seq(1970,2020,5), limits=c(1970, this.year))
+    p3 &lt;- ggplot(d, aes(x = age, y = res)) + geom_point(size = 1) + 
+        geom_hline(yintercept = 0, linetype = &quot;dashed&quot;) + labs(y = &quot;&quot;, 
+        x = &quot;Âge | Age&quot;) +scale_x_continuous(breaks=1:10)
+    p4 &lt;- ggplot(d, aes(x = pred_exp, y = res)) + geom_point(size = 1) + 
+        geom_hline(yintercept = 0, linetype = &quot;dashed&quot;) + labs(y = &quot;&quot;, 
+        x = &quot;Prédiction | Predicted&quot;)
+    grid.arrange(p1, p2, p3, p4, ncol = 2, left = &quot;Résidus standardisés | Standardized residuals&quot;)
+## Warning: Removed 292 rows containing non-finite outside the scale range (`stat_smooth()`).
+## Warning: Removed 292 rows containing missing values or values outside the scale range (`geom_text()`).
+## Warning: Removed 313 rows containing non-finite outside the scale range (`stat_smooth()`).
+## Warning: Removed 313 rows containing missing values or values outside the scale range (`geom_point()`).
+## Warning: Removed 292 rows containing missing values or values outside the scale range (`geom_point()`).
+## Removed 292 rows containing missing values or values outside the scale range (`geom_point()`).</code></pre>
+<p><img src="1.0_faa_2026_files/figure-html/faa_res2-1.png" alt="" width="960" style="display: block; margin: auto;" /></p>
+</div>
+<div id="effects" class="section level3" number="2.3.6">
+<h3><span class="header-section-number">2.3.6</span> effects</h3>
+<pre class="r"><code>armatrix.effects(faa.fit)</code></pre>
+<p><img src="1.0_faa_2026_files/figure-html/faa_effects-1.png" alt="" width="960" style="display: block; margin: auto;" /></p>
+</div>
+<div id="cvs" class="section level3" number="2.3.7">
+<h3><span class="header-section-number">2.3.7</span> cvs</h3>
+<p>Only interesting if shrink argument is used.</p>
+<pre class="r"><code>armatrix.cvs(faa.fit,scale=&#39;free&#39;,ncol=3)
+## Warning: Removed 144 rows containing missing values or values outside the scale range (`geom_line()`).</code></pre>
+<p><img src="1.0_faa_2026_files/figure-html/faa_cv-1.png" alt="" width="960" style="display: block; margin: auto;" /></p>
+</div>
+</div>
+</div>
+<div id="save-results" class="section level1" number="3">
+<h1><span class="header-section-number">3</span> Save results</h1>
+<p>Predict fecundity age 1 fish based on the predicted ratio of
+fecundity age 2 / age 1 from pelletier</p>
+<pre class="r"><code>faaf &lt;- faa.fit$output
+faaf &lt;- faaf[,c(1:2,9)]
+names(faaf)[3] &lt;- &#39;fecundity&#39;
+faafm &lt;- dcast(faaf,year~age,value.var = &#39;fecundity&#39;)
+
+# add age 1
+#predict age 1 and 2 assuming mean IGS
+newdata&lt;- expand_grid(comb10 |&gt;  dplyr::summarize(gsi = exp(mean(log(gsi)))), age=1:2)
+
+B &lt;- 1000
+beta_sim &lt;- mvrnorm(B,mu = coef(m), Sigma = vcov(m))
+X &lt;- predict(m, newdata, type=&quot;lpmatrix&quot;)
+sigma2 &lt;- summary(m)$scale
+pred.sim &lt;- exp(X %*% t(beta_sim) + sigma2/2)
+
+t5=ldply(newdata$age, function(xx){
+  rows &lt;- newdata$age==xx
+  this &lt;- pred.sim[rows,,drop=FALSE]
+  cbind(
+    age = xx,
+  fecundity = mean(this),
+    lwr =quantile(this, 0.025),
+    upr = quantile(this, 0.975)
+  )})
+
+fec1fec2 &lt;-t5[t5$age==1, &quot;fecundity&quot;]/t5[t5$age==2, &quot;fecundity&quot;]
+fec1fec2
+## [1] 0.6345776
+#fecundity of age 1 is xx% that of age 2
+
+faafm &lt;- cbind(year=faafm$year,&#39;1&#39;=faaf[faaf$age==2,&#39;fecundity&#39;]*fec1fec2,faafm[,2:ncol(faafm)])
+faafm[,2:ncol(faafm)] &lt;- round(faafm[,2:ncol(faafm)],0)
+
+write.csv(faafm, file=paste0(&#39;../../csv/&#39;,this.year,&#39;/faa_&#39;,this.year,&#39;_base_cv1shrink0.5_Santo.csv&#39;),row.names = FALSE)
+#write.csv(faafm, file=paste0(&#39;csv/faa_&#39;,this.year,&#39;_sens_cv4shrink0.5.csv&#39;),row.names = FALSE)
+
+p &lt;- ggplot(melt(faafm,id=&#39;year&#39;), aes(x = year, y = value/1000, col = variable))+ 
+    geom_line()+
+    labs(x = &#39;Année | Year&#39;, y = &#39;Fécondité (milliers)\nFecundity (thousands)&#39;, col = &#39;Âge | Age&#39;)+
+    scale_x_continuous(expand = c(0, 0))+
+    scale_color_viridis_d()
+ggsave(filename = paste0(&#39;../../img/&#39; ,this.year,&#39;/faa&#39;,this.year,&#39;SantoBI.png&#39;),plot = p,units = &#39;cm&#39;,height = 8,width = 16)
+
+
+p  + labs(x = &#39;Year&#39;, y = &#39;Fecundity (thousands)&#39;, col = &#39;Age&#39;)</code></pre>
+<p><img src="1.0_faa_2026_files/figure-html/faa_result-1.png" alt="" width="864" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>ggsave(filename = paste0(&#39;../../img/&#39; ,this.year,&#39;/faa&#39;,this.year,&#39;Santo.png&#39;),units = &#39;cm&#39;,height = 8,width = 14)
+
+p  + labs(x = &#39;Year&#39;, y = &#39;Fécondité (milliers)&#39;, col = &#39;Âge&#39;)</code></pre>
+<p><img src="1.0_faa_2026_files/figure-html/faa_result-2.png" alt="" width="864" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>ggsave(filename = paste0(&#39;../../img/&#39; ,this.year,&#39;/faa&#39;,this.year,&#39;SantoFR.png&#39;),units = &#39;cm&#39;,height = 8,width = 14)
+</code></pre>
+<div id="additional-checks" class="section level2" number="3.1">
+<h2><span class="header-section-number">3.1</span> Additional
+checks</h2>
+<pre class="r"><code>
+santo&lt;- read_csv(&quot;../../csv/Santodplot1_allperiod.csv&quot;) |&gt;  dplyr::select(year, age, pred_exp)
+
+lehoux &lt;- faafm |&gt;  pivot_longer(2:11, names_to = &quot;age&quot;, values_to=&quot;fecundity&quot;) |&gt;  mutate(age=as.numeric(age))
+
+
+full_join(santo, lehoux) |&gt; ggplot(aes(x=pred_exp, y=fecundity, col=as.factor(age))) +geom_point() + geom_abline(slope=1, intercept=0, col=&quot;red&quot;, lty=2)
+## Warning: Removed 58 rows containing missing values or values outside the scale range (`geom_point()`).</code></pre>
+<p><img src="1.0_faa_2026_files/figure-html/add_checks-1.png" alt="" width="960" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>full_join(santo, lehoux) |&gt;  mutate(diff=(pred_exp-fecundity)/pred_exp) |&gt;  ggplot(aes(y=diff))+geom_boxplot()
+## Warning: Removed 58 rows containing non-finite outside the scale range (`stat_boxplot()`).</code></pre>
+<p><img src="1.0_faa_2026_files/figure-html/add_checks-2.png" alt="" width="960" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>#difference 2-3% that seems related to the simulation part.
+</code></pre>
+</div>
+</div>
+
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+<script>
+$(document).ready(function () {
+  window.initializeCodeFolding("show" === "show");
+});
+</script>
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = false;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
